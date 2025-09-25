@@ -176,17 +176,6 @@ def create_app(args: argparse.Namespace) -> FastAPI:
         average_reward = sum(rewards) / len(rewards)
         logger.debug(f"[REQ-{request_id}] Completed - Average reward: {average_reward}")
 
-        # proofaug_codes = [] # prompt prefix + proofaug proof after sep
-        # for i, proofaug_body in enumerate(proofaug_bodies):
-        #     if proofaug_body is None:
-        #         proofaug_codes.append(None)
-        #     else:
-        #         assert isinstance(proofaug_body, str)   # this assert it has := by, and theorem
-        #         statement = theorem_statements[i]
-        #         m_pa_body = re.match(response_pattern, proofaug_body)
-        #         pa_suffix = m_pa_body.group("suffix")
-        #         proofaug_codes.append(statement + ":= by" + pa_suffix)
-
         response = RewardResponse(
             rewards=rewards,
             orig_rewards=orig_rewards,

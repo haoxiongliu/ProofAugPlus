@@ -1,9 +1,0 @@
-fastapi
-pydantic
-uvicorn
-numpy
-easydict
-pandas
-matplotlib
-pyyaml
-fire

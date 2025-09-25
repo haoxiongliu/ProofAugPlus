@@ -1,0 +1,25 @@
+{
+    "problem_id": "Goedel-Pset-487491",
+    "formal_statement": "theorem piecewise_integral_equals_value :\n  let f : \u211d \u2192 \u211d := fun x =>\n    if x \u2264 1 then Real.exp (-x)\n    else if x \u2264 2 then 1/x\n    else 0\n  \u222b x in (0)..(2), f x = 1 - 1/Real.exp 1 + Real.log 2:= by\n",
+    "informal_statement": "Given $f(x) = \\begin{cases} \\frac{1}{x}, & 1 \\leq x \\leq 2 \\\\ e^{-x}, & 0 \\leq x \\leq 1 \\end{cases}$, then $\\int_{0}^{2} f(x) \\, dx = $ \uff08\u3000\u3000\uff09\n\nA: $\\frac{1}{e} + \\ln 2$\n\nB: $- \\frac{1}{e} + \\ln 2$\n\nC: $1 - \\frac{1}{e} + \\ln 2$\n\nD: $\\frac{1}{e} + \\ln 2 - 1$",
+    "prompt": "```lean4\nimport Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\n/-- The definite integral of the piecewise function \n    f(x) = 1/x for 1 \u2264 x \u2264 2 and e^(-x) for 0 \u2264 x \u2264 1 \n    from 0 to 2 equals 1 - 1/e + ln 2 -/\ntheorem piecewise_integral_equals_value : \n  let f : \u211d \u2192 \u211d := fun x => \n    if x \u2264 1 then Real.exp (-x)\n    else if x \u2264 2 then 1/x\n    else 0\n  \u222b x in (0)..(2), f x = 1 - 1/Real.exp 1 + Real.log 2:= by",
+    "messages": [
+        {
+            "content": "You are an expert in mathematics and Lean 4.",
+            "role": "system"
+        },
+        {
+            "content": "Think about and solve the following problem step by step in Lean 4.\n# Problem: Given $f(x) = \\begin{cases} \\frac{1}{x}, & 1 \\leq x \\leq 2 \\\\ e^{-x}, & 0 \\leq x \\leq 1 \\end{cases}$, then $\\int_{0}^{2} f(x) \\, dx = $ \uff08\u3000\u3000\uff09\n\nA: $\\frac{1}{e} + \\ln 2$\n\nB: $- \\frac{1}{e} + \\ln 2$\n\nC: $1 - \\frac{1}{e} + \\ln 2$\n\nD: $\\frac{1}{e} + \\ln 2 - 1$\n# Formal statement:\n```lean4\nimport Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\n/-- The definite integral of the piecewise function \n    f(x) = 1/x for 1 \u2264 x \u2264 2 and e^(-x) for 0 \u2264 x \u2264 1 \n    from 0 to 2 equals 1 - 1/e + ln 2 -/\ntheorem piecewise_integral_equals_value : \n  let f : \u211d \u2192 \u211d := fun x => \n    if x \u2264 1 then Real.exp (-x)\n    else if x \u2264 2 then 1/x\n    else 0\n  \u222b x in (0)..(2), f x = 1 - 1/Real.exp 1 + Real.log 2:= by\n```\n",
+            "role": "user"
+        }
+    ],
+    "non-cot-messages": [
+        {
+            "content": "Complete the following Lean 4 code:\n\n```lean4\nimport Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\n/-- Given $f(x) = \\begin{cases} \\frac{1}{x}, & 1 \\leq x \\leq 2 \\\\ e^{-x}, & 0 \\leq x \\leq 1 \\end{cases}$, then $\\int_{0}^{2} f(x) \\, dx = $ \uff08\u3000\u3000\uff09\n\nA: $\\frac{1}{e} + \\ln 2$\n\nB: $- \\frac{1}{e} + \\ln 2$\n\nC: $1 - \\frac{1}{e} + \\ln 2$\n\nD: $\\frac{1}{e} + \\ln 2 - 1$-/\ntheorem piecewise_integral_equals_value :\n  let f : \u211d \u2192 \u211d := fun x =>\n    if x \u2264 1 then Real.exp (-x)\n    else if x \u2264 2 then 1/x\n    else 0\n  \u222b x in (0)..(2), f x = 1 - 1/Real.exp 1 + Real.log 2:= by\n  sorry\n```",
+            "role": "user"
+        }
+    ],
+    "header": "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\n",
+    "problem": "Given $f(x) = \\begin{cases} \\frac{1}{x}, & 1 \\leq x \\leq 2 \\\\ e^{-x}, & 0 \\leq x \\leq 1 \\end{cases}$, then $\\int_{0}^{2} f(x) \\, dx = $ \uff08\u3000\u3000\uff09\n\nA: $\\frac{1}{e} + \\ln 2$\n\nB: $- \\frac{1}{e} + \\ln 2$\n\nC: $1 - \\frac{1}{e} + \\ln 2$\n\nD: $\\frac{1}{e} + \\ln 2 - 1$",
+    "informal_prefix": "/-- Given $f(x) = \\begin{cases} \\frac{1}{x}, & 1 \\leq x \\leq 2 \\\\ e^{-x}, & 0 \\leq x \\leq 1 \\end{cases}$, then $\\int_{0}^{2} f(x) \\, dx = $ \uff08\u3000\u3000\uff09\n\nA: $\\frac{1}{e} + \\ln 2$\n\nB: $- \\frac{1}{e} + \\ln 2$\n\nC: $1 - \\frac{1}{e} + \\ln 2$\n\nD: $\\frac{1}{e} + \\ln 2 - 1$-/\n"
+}

@@ -1,0 +1,28 @@
+name = "lean-gym"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LeanGym"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+
+
+[[require]]
+name = "Hammer"
+git = "https://github.com/JOSHCLUNE/LeanHammer"
+rev = "main"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.20.0"
+
+
+[[lean_lib]]
+name = "LeanGym"
+
+[[lean_lib]]
+name = "HammerTests"
+globs = ["HammerTests.+"]
+leanOptions = {linter.unusedVariables = false}

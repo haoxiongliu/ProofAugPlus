@@ -7,14 +7,14 @@ Then given a messages template, which is different from eval pipeline template.
 for example, templates/dskpv2-non-cot.json.
 
 The pipeline is as follows:
-1. load seed dataset like Vivacem/pset-messages-140k
-2. sample 20000 subset and use kimina-1.7b and kimina template to generate content
+1. load seed dataset with data like example.json
+2. sample 10000 subset and use kimina-1.7b and kimina template to generate content
 3. collect these content into messages and upload to huggingface
 No need to compile the code. Please remove these parts.
 Now do not support prompt field. One may wrap a new script to generate prompt according to the message content
 
 
-The current implementation is ad-hoc to Vivacem/pset-messages-140k
+The current implementation is ad-hoc to example.json
 """
 
 import re
@@ -34,7 +34,7 @@ from datasets import Dataset
 import random
 
 
-def load_and_sample_dataset(dataset_name, sample_size=20000, split='train') -> Dataset:
+def load_and_sample_dataset(dataset_name, sample_size=10000, split='train') -> Dataset:
     """Load dataset and sample a subset"""
     logger.info(f"Loading dataset {dataset_name}")
     dataset = datasets.load_dataset(dataset_name, split=split)
@@ -247,9 +247,9 @@ if __name__ == "__main__":
                         help='Save assistant response to a file')
 
     # Dataset settings
-    parser.add_argument('--dataset_name', type=str, default='Vivacem/pset-messages',
+    parser.add_argument('--dataset_name', type=str, default='kimina_pset_sft_data',
                         help='Dataset name to load from HuggingFace')
-    parser.add_argument('--sample_size', type=int, default=100,
+    parser.add_argument('--sample_size', type=int, default=10000,
                         help='Number of examples to sample from dataset')
     parser.add_argument('--expect_size', type=int, default=None,
                         help='Expected size of the dataset')

@@ -1,7 +1,4 @@
 # Lean Command Generator Web Service
-
-现在发现对多进程理解有问题，等待server的东西不应该用deepseek-prover-v1.5的多进程，而是重构一个多线程/异步更好。
-
 A FastAPI-based web service that provides a user-friendly interface for the `to_command` function from `prover/utils.py`, with integrated Lean4 REPL backend support.
 
 ## Features
