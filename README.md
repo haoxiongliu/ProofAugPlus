@@ -215,7 +215,7 @@ At the same time, run the following evaluation script on other spare gpus (start
 ```bash
 seed=7
 n=1
-server_host=192.168.1.5
+server_host=localhost
 recipe="mix6" # need to remove most of the history checkpoints
 template="dskpv2-non-cot"
 temp=0.6 max_len=4096
